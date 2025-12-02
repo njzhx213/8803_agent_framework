@@ -1,97 +1,189 @@
-# SciAgents
-## Automating scientific discovery through multi-agent intelligent graph reasoning
-A. Ghafarollahi, M.J. Buehler*
+# Automating Scientific Discovery Through Multi-Agent Intelligent Graph Reasoning
 
-Massachusetts Institute of Technology
+## Authors: Haoxiong Zhang, Xuanchang Hu, Ze Yang
 
-*mbuehler@MIT.EDU
+*Course Project for CS 8803 - Agent Framework*
 
-## Summary
-A key challenge in artificial intelligence is the creation of systems capable of autonomously advancing scientific understanding by exploring novel domains, identifying complex patterns, and uncovering previously unseen connections in vast scientific data. In this work, we present SciAgents, an approach that leverages three core concepts: (1) the use of large-scale ontological knowledge graphs to organize and interconnect diverse scientific concepts, (2) a suite of large language models (LLMs) and data retrieval tools, and (3) multi-agent systems with in-situ learning capabilities. Applied to biologically inspired materials, SciAgents reveals hidden interdisciplinary relationships that were previously considered unrelated, achieving a scale, precision, and exploratory power that surpasses traditional human-driven research methods. The framework autonomously generates and refines research hypotheses, elucidating underlying mechanisms, design principles, and unexpected material properties. By integrating these capabilities in a modular fashion, the intelligent system yields material discoveries, critique and improve existing hypotheses, retrieve up-to-date data about existing research, and highlights their strengths and limitations. Our case studies demonstrate scalable capabilities to combine generative AI, ontological representations, and multi-agent modeling, harnessing a `swarm of intelligence' similar to biological systems. This provides new avenues for materials discovery and accelerates the development of advanced materials by unlocking Nature’s design principles. 
+---
 
-![Fig_1](https://github.com/user-attachments/assets/3cae1052-427a-407c-8c9d-629111a3c070)
+## Overview
 
-Figure 1. **Overview of the multi-agent graph-reasoning system developed here**  
-**Panel a**: Overview of graph construction, as reported in [M.J. Buehler et al., 2024](https://iopscience.iop.org/article/10.1088/2632-2153/ad7228/meta). The visual shows the progression from scientific papers as a data source to graph construction, with the image on the right showing a zoomed-in view of the graph.  
-**Panels b and c**: Two distinct approaches are presented. In **b**, a multi-agent system based on a pre-programmed sequence of interactions between agents ensures consistency and reliability. In **c**, a fully automated, flexible multi-agent framework adapts dynamically to the evolving research context. Both systems leverage a sampled path within a global knowledge graph as context to guide the research idea generation process. Each agent plays a specialized role: **Ontologist** defines key concepts and relationships, **Scientist 1** crafts a detailed research proposal, **Scientist 2** expands and refines the proposal, **Critic agent** conducts a thorough review and suggests improvements.  In the second approach, **Planner** develops a detailed plan, and the **Assistant** checks the novelty of the generated research hypotheses.
-This collaborative framework enables the generation of innovative and well-rounded scientific hypotheses that extend beyond conventional human-driven methods.
+This project implements an **automated multi-agent system for scientific discovery** that leverages ontological knowledge graphs and large language models (LLMs) to generate novel research hypotheses in the field of bio-inspired materials. The system is built upon the SciAgents framework, originally developed by Ghafarollahi & Buehler at MIT.
 
-![silk_energy_results](https://github.com/user-attachments/assets/19c5e9d9-d6d1-4d9b-9a66-8bda742c7579)
+---
 
-Figure 2: Results from our multi-agent model, illustrating a novel research hypothesis based on a knowledge
-graph connecting the keywords “silk” and “energy-intensive”, as an example. This visual overview shows that the
-system produces detailed, well-organized documentation of research development with multiple pages and detailed text
-(the example shown here includes 8,100 words).
+## System Architecture
 
-### Codes
-This repository contains code for generating novel research ideas in the field of bio-inspired materials.
+### Multi-Agent Framework
 
-The notebook files ```SciAgents_ScienceDiscovery_GraphReasoning_non-automated.ipynb``` and ```SciAgents_ScienceDiscovery_GraphReasoning_automated.ipynb``` in the Notebooks directory correspond to the non-automated and automated multi-agent frameworks, respectively, as explained in the accompanying paper.
+The system employs **12 specialized AI agents** organized in a collaborative hierarchy:
 
-The automated multi-agent model is implemented with [AG2](https://github.com/ag2ai/ag2?tab=readme-ov-file) (Formerly AutoGen), an open-source ecosystem for agent-based AI modeling. 
-This project is also collected in [Build with AG2](https://github.com/ag2ai/build-with-ag2), you can checkout more projects built with AG2.
+| Agent | Role |
+|-------|------|
+| **Planner** | Develops step-by-step plans to solve research tasks |
+| **Assistant** | Executes tool calls (path generation, novelty rating) |
+| **Ontologist** | Defines terms and relationships from the knowledge graph |
+| **Scientist** | Synthesizes research proposals with 7 key components |
+| **Hypothesis Agent** | Expands and refines the research hypothesis |
+| **Outcome Agent** | Details expected findings with quantitative metrics |
+| **Mechanism Agent** | Explains chemical, biological, and physical mechanisms |
+| **Design Principles Agent** | Elaborates fabrication guidelines and parameters |
+| **Unexpected Properties Agent** | Predicts emergent behaviors and side-effects |
+| **Comparison Agent** | Benchmarks against existing technologies |
+| **Novelty Agent** | Highlights advances over current knowledge |
+| **Critic Agent** | Provides peer-review critique and improvement suggestions |
 
-### Audio file generation (podcast style, lecture, summary and others)
+### Core Components
 
-Please see: [lamm-mit/PDF2Audio](https://github.com/lamm-mit/PDF2Audio) or use the version at 🤗 Hugging Face Spaces [lamm-mit/PDF2Audio](https://huggingface.co/spaces/lamm-mit/PDF2Audio).
+- **Knowledge Graph**: A large-scale ontological graph (`large_graph_simple_giant.graphml`) containing bio-inspired material concepts and their relationships
+- **Node Embeddings**: Pre-computed embeddings (`BAAI/bge-large-en-v1.5`) for semantic similarity search
+- **Path Sampling**: Random walks or shortest paths between concepts to discover interdisciplinary connections
+- **Literature Validation**: Semantic Scholar API integration for novelty assessment
 
-### Example
-https://github.com/user-attachments/assets/d5a972f8-5308-4e42-b7dc-d68ba84e2140
+### Research Generation Pipeline
 
-
-### Requirements
-
-You need to install the GraphReasoning package, as describe below. Further, (a) OpenAI and (b) Semantic Scholar APIs are required to run the codes. 
-
-#### Graph Reasoning installation 
-
-Install directly from GitHub:
 ```
+Knowledge Graph → Path Sampling → Ontologist Analysis → Scientist Proposal
+                                                              ↓
+PDF/Audio Output ← Critic Review ← 7 Expansion Agents ← 7-Component Draft
+                                                              ↓
+                                          Novelty & Feasibility Rating
+```
+
+---
+
+## Key Features
+
+### 1. Automated Hypothesis Generation
+- Generates structured research proposals with: hypothesis, outcome, mechanisms, design principles, unexpected properties, comparison, and novelty sections
+- Each section is expanded by specialized agents with quantitative details
+
+### 2. Knowledge Graph Reasoning
+- Discovers hidden connections between seemingly unrelated scientific concepts
+- Supports both random exploration and targeted keyword-based path generation
+
+### 3. Interactive Sidebar (Bilingual)
+- Real-time review interface for each research section
+- Accept/Reject/Rewrite actions with automatic regeneration
+- Chinese/English labels for accessibility
+
+### 4. Multi-Modal Output
+- **PDF Reports**: Comprehensive research dossiers with markdown formatting
+- **Audio Summaries**: Podcast-style narration via OpenAI TTS
+
+### 5. Evaluation & Tracking
+- Logs concept path coverage and edge novelty metrics
+- Computes semantic similarity against existing literature
+- Tracks unique edges explored across sessions
+
+---
+
+## Project Structure
+
+```
+SciAgentsDiscovery/
+├── ScienceDiscovery/           # Core Python package
+│   ├── __init__.py
+│   ├── agents.py               # 12 specialized AI agents
+│   ├── graph.py                # Knowledge graph loading
+│   ├── llm_config.py           # LLM configurations
+│   └── utils.py                # Utility functions
+├── Notebooks/
+│   ├── SciAgents_..._automated.ipynb      # Automated multi-agent framework
+│   ├── SciAgents_..._non-automated.ipynb  # Pre-programmed sequence framework
+│   └── graph_giant_component_LLMdiscovery_example/
+│       ├── output_research_*.md           # Generated research outputs
+│       ├── audio_scripts/                 # TTS audio summaries
+│       └── evaluation/                    # Tracking metrics
+├── README.md
+├── setup.py
+└── LICENSE.txt
+```
+
+---
+
+## Requirements
+
+### APIs
+- **OpenAI API Key**: For GPT-4o/GPT-4 Turbo agents and TTS
+- **Semantic Scholar API Key**: For literature search and novelty validation
+
+### Python Packages
+```bash
+pip install -e .  # Install ScienceDiscovery package
+
+# Additional dependencies
 pip install git+https://github.com/lamm-mit/GraphReasoning
-```
-Or, editable:
-```
-pip install -e git+https://github.com/lamm-mit/GraphReasoning.git#egg=GraphReasoning
-```
-You may need wkhtmltopdf:
-```
-sudo apt-get install wkhtmltopdf
-```
-#### Graph file:
-```
-from huggingface_hub import hf_hub_download   
-graph_name='large_graph_simple_giant.graphml'
-filename = f"{graph_name}"
-file_path = hf_hub_download(repo_id='lamm-mit/bio-graph-1K', filename=filename,  local_dir='./graph_giant_component')
+pip install autogen sentence-transformers transformers networkx weasyprint
 ```
 
-#### Embeddings:
-```
+### Data Assets
+Download from Hugging Face (`lamm-mit/bio-graph-1K`):
+```python
 from huggingface_hub import hf_hub_download
-embedding_name='embeddings_simple_giant_ge-large-en-v1.5.pkl'
-filename = f"{embedding_name}"
-file_path = hf_hub_download(repo_id='lamm-mit/bio-graph-1K', filename=filename,  local_dir='./graph_giant_component')
+
+# Knowledge Graph
+hf_hub_download(
+    repo_id='lamm-mit/bio-graph-1K', 
+    filename='large_graph_simple_giant.graphml',
+    local_dir='./graph_giant_component'
+)
+
+# Node Embeddings
+hf_hub_download(
+    repo_id='lamm-mit/bio-graph-1K',
+    filename='embeddings_simple_giant_ge-large-en-v1.5.pkl',
+    local_dir='./graph_giant_component'
+)
 ```
 
-### Additional background
+---
 
-![Fig_2](https://github.com/user-attachments/assets/88f6a9f3-77b5-4b9c-ad7a-73e4b0841f0b)
+## Usage
 
-Figure 3. Overview of the entire process from initial keyword selection to the final document, following a hierarchical expansion strategy where answers are successively refined and improved, enriched with retrieved data, critiqued and amended by identification or critical modeling, simulation and experimental tasks. The process begins with initial keyword identification or random exploration within a graph, followed by path sampling to create a subgraph of relevant concepts and relationships. This subgraph forms the basis for generating structured output in JSON, including the hypothesis, outcome, mechanisms, design principles, unexpected properties, comparison, and novelty. Each component is subsequently expanded on with individual prompting, to yield significant amount of additional detail, forming a comprehensive draft. This draft then undergoes a critical review process, including amendments for modeling and simulation priorities (e.g., molecular dynamics) and experimental priorities (e.g., synthetic biology). The final integrated draft, along with critical analyses, results in a document that guides further scientific inquiry.
-
-![Fig_3](https://github.com/user-attachments/assets/c356a6da-7218-42d0-b0f2-966193436f4c)
-
-
-Figure 4. SciAgents presents a framework for generative materials informatics, showcasing the iterative process of ideation and reasoning driven by input data, questions, and context.} The cycle of ideation and reasoning leads to predictive outcomes, offering insights into new material designs and properties. The visual elements on the edges represent various data modalities such as images, documents, scientific data, DNA sequences, video content, and microscopy, illustrating the diverse sources of information feeding into this process.
-
-![image](https://github.com/user-attachments/assets/c11b7448-2c7b-43ae-89f2-f0e8ecac6849)
-
-Figure 5. Visualization of the ontological knowledge graph (left: whole graph, right: sub-graph) that organizes information. 
-
-### Original papers
-
-Please cite this work as:
+### 1. Configure API Keys
+Set environment variables before running:
+```bash
+export OPENAI_API_KEY="your-openai-api-key"
+export SEMANTIC_SCHOLAR_API_KEY="your-semantic-scholar-api-key"
 ```
+
+### 2. Run the Notebooks
+```bash
+cd Notebooks
+jupyter notebook SciAgents_ScienceDiscovery_GraphReasoning_automated.ipynb
+```
+
+### 3. Generate Research
+Execute cells sequentially:
+1. Load knowledge graph and initialize agents
+2. Run `user.initiate_chat()` with your research prompt
+3. Review outputs in the sidebar
+4. Save PDF and audio artifacts
+
+### 4. Track Metrics
+Check evaluation logs for:
+- Novelty scores against existing literature
+- Concept path coverage statistics
+
+---
+
+## Example Output
+
+The system generates comprehensive research dossiers including:
+- **Knowledge Graph Path**: Conceptual connections between topics
+- **Research Proposal**: 7-component structured hypothesis
+- **Expanded Sections**: Detailed scientific analysis
+- **Critical Review**: Strengths, weaknesses, and improvements
+- **Audio Summary**: Podcast-style narration
+
+---
+
+## References
+
+This work builds upon:
+
+```bibtex
 @article{ghafarollahi2024sciagents,
   title={SciAgents: Automating Scientific Discovery Through Bioinspired Multi-Agent Intelligent Graph Reasoning},
   author={Ghafarollahi, Alireza and Buehler, Markus J},
@@ -102,10 +194,16 @@ Please cite this work as:
 }
 
 @article{buehler2024graphreasoning,
-	author={Markus J. Buehler},
-	title={Accelerating Scientific Discovery with Generative Knowledge Extraction, Graph-Based Representation, and Multimodal Intelligent Graph Reasoning},
-	journal={Machine Learning: Science and Technology},
-	year={2024},
-	url={http://iopscience.iop.org/article/10.1088/2632-2153/ad7228},
+  author={Markus J. Buehler},
+  title={Accelerating Scientific Discovery with Generative Knowledge Extraction, Graph-Based Representation, and Multimodal Intelligent Graph Reasoning},
+  journal={Machine Learning: Science and Technology},
+  year={2024},
+  url={http://iopscience.iop.org/article/10.1088/2632-2153/ad7228},
 }
 ```
+
+---
+
+## License
+
+MIT License - See [LICENSE.txt](LICENSE.txt) for details.
