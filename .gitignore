@@ -1,0 +1,46 @@
+# Large data files (download from Hugging Face instead)
+*.pkl
+*.graphml
+graph_giant_component/
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+*.egg-info/
+.eggs/
+dist/
+build/
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Cache
+.cache/
+
+# IDE
+.vscode/
+.idea/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Environment
+.env
+.venv/
+venv/
+
+# Output files (can be regenerated)
+*.mp3
+*.pdf
+
+# Temporary
+*.log
+*.tmp
+
+# Nested git repos
+Notebooks/SciAgentsDiscovery/
+
